@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lifestyle Reset – 2 Минути Анализа</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --surface2: #1a1a1a;
+    --border: #2a2a2a;
+    --accent: #ff3c00;
+    --accent2: #ff8c00;
+    --gold: #f5c518;
+    --text: #f0ede8;
+    --muted: #6b6b6b;
+    --green: #00e676;
+    --red: #ff1744;
+    --warn: #ff9100;
+  }
+ 
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+ 
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+ 
+  /* Animated background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(255,60,0,0.12) 0%, transparent 60%),
+                radial-gradient(ellipse 50% 40% at 90% 90%, rgba(255,140,0,0.07) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+ 
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 20px 80px;
+    position: relative;
+    z-index: 1;
+  }
+ 
+  /* Header */
+  .header {
+    padding: 48px 0 36px;
+    text-align: center;
+    animation: fadeDown 0.6s ease both;
+  }
+ 
+  .badge {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid rgba(255,60,0,0.35);
+    padding: 6px 16px;
+    border-radius: 2px;
+    margin-bottom: 28px;
+    background: rgba(255,60,0,0.06);
+  }
+ 
+  .title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 10vw, 80px);
+    line-height: 0.95;
+    letter-spacing: 2px;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+ 
+  .title span {
+    color: var(--accent);
+  }
+ 
+  .subtitle {
+    font-size: 16px;
+    color: var(--muted);
+    font-weight: 300;
+    margin-top: 16px;
+    line-height: 1.5;
+  }
+ 
+  .timer-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 8px 18px;
+    border-radius: 100px;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: var(--muted);
+  }
+ 
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+ 
+  /* Progress */
+  .progress-wrap {
+    margin-bottom: 32px;
+    animation: fadeUp 0.5s ease both;
+  }
+ 
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+ 
+  .progress-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+ 
+  .progress-count {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+  }
+ 
+  .progress-bar {
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+ 
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 2px;
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    width: 0%;
+  }
+ 
+  /* Question Card */
+  .question-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 36px;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+    animation: slideIn 0.45s cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+ 
+  .question-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    opacity: 0.6;
+  }
+ 
+  .q-number {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+ 
+  .q-tag {
+    background: rgba(255,60,0,0.1);
+    color: var(--accent);
+    border: 1px solid rgba(255,60,0,0.2);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+ 
+  .q-text {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--text);
+    margin-bottom: 28px;
+  }
+ 
+  /* Options */
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+ 
+  .option {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 18px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+  }
+ 
+  .option:hover {
+    border-color: rgba(255,60,0,0.4);
+    background: rgba(255,60,0,0.04);
+    transform: translateX(4px);
+  }
+ 
+  .option.selected {
+    border-color: var(--accent);
+    background: rgba(255,60,0,0.08);
+  }
+ 
+  .option.selected .opt-icon {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+ 
+  .option.selected .opt-icon::after {
+    opacity: 1;
+  }
+ 
+  .opt-icon {
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    position: relative;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+ 
+  .opt-icon::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: white;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+ 
+  .opt-emoji {
+    font-size: 18px;
+    min-width: 24px;
+  }
+ 
+  .opt-text {
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--text);
+    flex: 1;
+  }
+ 
+  /* Open question */
+  .open-textarea {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    resize: none;
+    min-height: 120px;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+ 
+  .open-textarea:focus {
+    border-color: var(--accent);
+  }
+ 
+  .open-textarea::placeholder {
+    color: var(--muted);
+  }
+ 
+  /* Contact fields */
+  .contact-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+  }
+ 
+  .field-group label {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 6px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 1px;
+  }
+ 
+  .field-group input {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 18px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+ 
+  .field-group input:focus {
+    border-color: var(--accent);
+  }
+ 
+  .field-group input::placeholder {
+    color: var(--muted);
+  }
+ 
+  /* Buttons */
+  .btn-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+    animation: fadeUp 0.4s ease both;
+  }
+ 
+  .btn-next {
+    flex: 1;
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 18px 32px;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    letter-spacing: 0.5px;
+    position: relative;
+    overflow: hidden;
+  }
+ 
+  .btn-next:hover:not(:disabled) {
+    background: #ff5a1f;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(255,60,0,0.3);
+  }
+ 
+  .btn-next:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+ 
+  .btn-back {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 18px 24px;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+ 
+  .btn-back:hover {
+    color: var(--text);
+    border-color: var(--muted);
+  }
+ 
+  /* Result Screen */
+  .result-screen {
+    display: none;
+    animation: fadeUp 0.6s ease both;
+  }
+ 
+  .result-screen.active {
+    display: block;
+  }
+ 
+  .result-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 40px 36px;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+ 
+  .result-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2), var(--gold));
+  }
+ 
+  .result-score-ring {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 28px;
+    position: relative;
+  }
+ 
+  .result-score-ring svg {
+    transform: rotate(-90deg);
+  }
+ 
+  .score-num {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+ 
+  .score-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: var(--text);
+    line-height: 1;
+  }
+ 
+  .score-pct {
+    font-size: 11px;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 1px;
+  }
+ 
+  .result-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 40px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+    color: var(--text);
+  }
+ 
+  .result-msg {
+    font-size: 16px;
+    color: var(--muted);
+    line-height: 1.65;
+    max-width: 480px;
+    margin: 0 auto 28px;
+  }
+ 
+  .result-highlights {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 28px 0;
+    text-align: left;
+  }
+ 
+  .highlight-item {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+ 
+  .hi-icon {
+    font-size: 20px;
+  }
+ 
+  .hi-text {
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+ 
+  .hi-text strong {
+    display: block;
+    color: var(--text);
+    font-size: 14px;
+    margin-bottom: 2px;
+  }
+ 
+  .cta-block {
+    background: linear-gradient(135deg, rgba(255,60,0,0.1), rgba(255,140,0,0.05));
+    border: 1px solid rgba(255,60,0,0.25);
+    border-radius: 14px;
+    padding: 32px;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+ 
+  .cta-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+    color: var(--text);
+  }
+ 
+  .cta-list {
+    list-style: none;
+    margin: 16px 0 24px;
+    display: inline-flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: left;
+  }
+ 
+  .cta-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    color: var(--text);
+  }
+ 
+  .cta-list li::before {
+    content: '✔';
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 700;
+  }
+ 
+  .btn-cta {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: white;
+    padding: 18px 48px;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    transition: all 0.25s ease;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    box-shadow: 0 4px 20px rgba(255,60,0,0.25);
+  }
+ 
+  .btn-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(255,60,0,0.4);
+  }
+ 
+  .or-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+    color: var(--muted);
+    font-size: 13px;
+    font-family: 'DM Mono', monospace;
+  }
+  .or-divider::before, .or-divider::after {
+    content: ''; flex: 1; height: 1px; background: var(--border);
+  }
+ 
+  /* Sending overlay */
+  .sending-state {
+    display: none;
+    text-align: center;
+    padding: 40px;
+  }
+ 
+  .spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 20px;
+  }
+ 
+  .success-msg {
+    display: none;
+    text-align: center;
+    padding: 20px;
+    background: rgba(0,230,118,0.07);
+    border: 1px solid rgba(0,230,118,0.2);
+    border-radius: 10px;
+    color: var(--green);
+    font-size: 15px;
+    margin-top: 16px;
+  }
+ 
+  /* Animations */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+ 
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+ 
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+ 
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+  }
+ 
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+ 
+  /* Quiz screen */
+  #quiz-screen { display: none; }
+  #quiz-screen.active { display: block; }
+  #start-screen { display: block; }
+  #start-screen.hidden { display: none; }
+ 
+  .start-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 40px 36px;
+    text-align: center;
+    animation: fadeUp 0.6s ease 0.2s both;
+    position: relative;
+    overflow: hidden;
+  }
+ 
+  .start-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  }
+ 
+  .start-emoji {
+    font-size: 52px;
+    margin-bottom: 20px;
+    display: block;
+    animation: fadeDown 0.5s ease 0.4s both;
+  }
+ 
+  .start-desc {
+    font-size: 16px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 32px;
+    max-width: 420px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+ 
+  .what-you-get {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+  }
+ 
+  .tag-pill {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+ 
+  .tag-pill span {
+    color: var(--accent);
+  }
+ 
+  @media (max-width: 480px) {
+    .question-card { padding: 24px 20px; }
+    .result-card { padding: 28px 20px; }
+    .result-highlights { grid-template-columns: 1fr; }
+    .cta-block { padding: 24px 20px; }
+    .start-card { padding: 28px 20px; }
+  }
+</style>
+</head>
+<body>
+ 
+<div class="container">
+ 
+  <!-- HEADER -->
+  <div class="header">
+    <div class="badge">⚡ Lifestyle Reset</div>
+    <div class="title">КОНТРОЛА<br>НАД <span>ЖИВОТОТ</span></div>
+    <p class="subtitle">Брза анализа. Точни резултати. Акциски план.</p>
+    <div class="timer-pill">
+      <div class="dot"></div>
+      2 минути · 10 прашања · бесплатно
+    </div>
+  </div>
+ 
+  <!-- START SCREEN -->
+  <div id="start-screen">
+    <div class="start-card">
+      <span class="start-emoji">🔥</span>
+      <h2 style="font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:2px;margin-bottom:16px;">Го знаеш ли вистинскиот проблем?</h2>
+      <p class="start-desc">Овој квиз не е за сите. Само за оние што се <strong style="color:var(--text)">незадоволни</strong> и сакаат вистинска промена – во телото, навиките и финансиите.</p>
+      <div class="what-you-get">
+        <div class="tag-pill"><span>💪</span> Тело & Енергија</div>
+        <div class="tag-pill"><span>🧠</span> Навики & Дисциплина</div>
+        <div class="tag-pill"><span>💰</span> Финансиски mindset</div>
+      </div>
+      <button class="btn-next" onclick="startQuiz()" style="max-width:280px;margin:0 auto;display:block;">
+        Започни го тестот →
+      </button>
+    </div>
+  </div>
+ 
+  <!-- QUIZ SCREEN -->
+  <div id="quiz-screen">
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span class="progress-label">ПРОГРЕС</span>
+        <span class="progress-count" id="q-counter">1 / 10</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+ 
+    <div id="question-container"></div>
+ 
+    <div class="btn-row">
+      <button class="btn-back" id="btn-back" onclick="prevQuestion()" style="display:none;">← Назад</button>
+      <button class="btn-next" id="btn-next" onclick="nextQuestion()" disabled>
+        Следно →
+      </button>
+    </div>
+  </div>
+ 
+  <!-- RESULT SCREEN -->
+  <div class="result-screen" id="result-screen">
+    <div class="result-card">
+      <div class="result-score-ring">
+        <svg width="120" height="120" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="50" fill="none" stroke="#2a2a2a" stroke-width="8"/>
+          <circle id="score-arc" cx="60" cy="60" r="50" fill="none" stroke="url(#grad)" stroke-width="8"
+            stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314"/>
+          <defs>
+            <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#ff3c00"/>
+              <stop offset="100%" stop-color="#ff8c00"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="score-num">
+          <span class="score-val" id="score-display">0</span>
+          <span class="score-pct">ПОЕНИ</span>
+        </div>
+      </div>
+ 
+      <div class="result-title" id="result-title">АНАЛИЗА</div>
+      <p class="result-msg" id="result-message">...</p>
+ 
+      <div class="result-highlights" id="result-highlights"></div>
+    </div>
+ 
+    <div class="cta-block">
+      <div class="cta-title">ШТО ДОБИВАШ?</div>
+      <ul class="cta-list">
+        <li>Враќање на контрола над телото</li>
+        <li>Повеќе енергија и фокус секој ден</li>
+        <li>Изграден систем и дисциплина</li>
+        <li>Нов извор на приход – потенцијално</li>
+      </ul>
+ 
+      <div class="contact-fields">
+        <div class="field-group">
+          <label>ИМЕ</label>
+          <input type="text" id="contact-name" placeholder="Твоето ime...">
+        </div>
+        <div class="field-group">
+          <label>EMAIL ИЛИ ТЕЛЕФОН</label>
+          <input type="text" id="contact-info" placeholder="email / телефон / IG...">
+        </div>
+      </div>
+ 
+      <div class="or-divider">или</div>
+ 
+      <button class="btn-cta" onclick="submitLead()">
+        Сакам персонализиран план → СТАРТ
+      </button>
+ 
+      <div class="sending-state" id="sending-state">
+        <div class="spinner"></div>
+        <p style="color:var(--muted);font-size:14px;">Се испраќа...</p>
+      </div>
+ 
+      <div class="success-msg" id="success-msg">
+        ✅ Примено! Ќе те контактираме наскоро. Очекувај порака.
+      </div>
+    </div>
+  </div>
+ 
+</div>
+ 
+<script>
+const questions = [
+  {
+    id: 1,
+    text: "Како изгледа твојот појадок најчесто?",
+    tag: null,
+    options: [
+      { emoji: "❌", text: "Прескокнувам", score: 0 },
+      { emoji: "❌", text: "Брзо нешто (бурек, пециво)", score: 1 },
+      { emoji: "⚠️", text: "Случајно / варира", score: 2 },
+      { emoji: "✅", text: "Имам структура и план", score: 3 }
+    ]
+  },
+  {
+    id: 2,
+    text: "Колку често имаш пад на енергија во текот на денот?",
+    tag: null,
+    options: [
+      { emoji: "❌", text: "Секој ден", score: 0 },
+      { emoji: "❌", text: "Често", score: 1 },
+      { emoji: "⚠️", text: "Понекогаш", score: 2 },
+      { emoji: "✅", text: "Ретко / никогаш", score: 3 }
+    ]
+  },
+  {
+    id: 3,
+    text: "Кога ќе ти дојде желба за благо / грицки…",
+    tag: null,
+    options: [
+      { emoji: "❌", text: "Не можам да се исконтролирам", score: 0 },
+      { emoji: "❌", text: "Често попуштам", score: 1 },
+      { emoji: "⚠️", text: "Зависи од денот", score: 2 },
+      { emoji: "✅", text: "Имам контрола", score: 3 }
+    ]
+  },
+  {
+    id: 4,
+    text: "Колку си дисциплиниран со оброци и тренинг?",
+    tag: null,
+    options: [
+      { emoji: "❌", text: "Почнувам, па се откажувам", score: 0 },
+      { emoji: "❌", text: "Немам конзистентност", score: 1 },
+      { emoji: "⚠️", text: "Некогаш да, некогаш не", score: 2 },
+      { emoji: "✅", text: "Имам цврста рутина", score: 3 }
+    ]
+  },
+  {
+    id: 5,
+    text: "Колку време дневно инвестираш во себе (здравје / личен развој)?",
+    tag: null,
+    options: [
+      { emoji: "❌", text: "0 минути", score: 0 },
+      { emoji: "❌", text: "Под 20 минути", score: 1 },
+      { emoji: "⚠️", text: "20–40 минути", score: 2 },
+      { emoji: "✅", text: "1+ час", score: 3 }
+    ]
+  },
+  {
+    id: 6,
+    text: "Дали веруваш дека твоите навики директно влијаат на твоите приходи?",
+    tag: "💰 ФИНАНСИИ",
+    options: [
+      { emoji: "❌", text: "Не, нема врска", score: 0 },
+      { emoji: "❌", text: "Не сум сигурен", score: 1 },
+      { emoji: "⚠️", text: "Делумно да", score: 2 },
+      { emoji: "✅", text: "100% да, директна врска", score: 3 }
+    ]
+  },
+  {
+    id: 7,
+    text: "Колку си задоволен од твојата моментална физичка форма?",
+    tag: null,
+    options: [
+      { emoji: "❌", text: "Воопшто не", score: 0 },
+      { emoji: "❌", text: "Делумно", score: 1 },
+      { emoji: "⚠️", text: "Ок е, може подобро", score: 2 },
+      { emoji: "✅", text: "Многу задоволен", score: 3 }
+    ]
+  },
+  {
+    id: 8,
+    text: "Ако ништо не смениш… каде ќе бидеш за 1 година?",
+    tag: "🔥 КЛУЧНО",
+    options: [
+      { emoji: "❌", text: "Исто или полошо", score: 0 },
+      { emoji: "❌", text: "Малку подобро", score: 1 },
+      { emoji: "⚠️", text: "Не знам / не размислувам", score: 2 },
+      { emoji: "✅", text: "Значително подобро", score: 3 }
+    ]
+  },
+  {
+    id: 9,
+    text: "Дали би бил отворен да научиш систем što ти дава повеќе енергија, подобар изглед и потенцијален приход?",
+    tag: "💡 МОЖНОСТ",
+    options: [
+      { emoji: "❌", text: "Не, не ме интересира", score: 0 },
+      { emoji: "⚠️", text: "Можеби, зависи", score: 1 },
+      { emoji: "✅", text: "Да, ако е вистинско", score: 2 },
+      { emoji: "✅", text: "Апсолутно да!", score: 3 }
+    ]
+  },
+  {
+    id: 10,
+    text: "Што ти е најголем проблем моментално?",
+    tag: "✍️ ОТВОРЕНО",
+    isOpen: true,
+    placeholder: "Биди искрен – ова е само за тебе. Пишувај слободно..."
+  }
+];
+ 
+let current = 0;
+let answers = new Array(questions.length).fill(null);
+let totalScore = 0;
+ 
+function startQuiz() {
+  document.getElementById('start-screen').classList.add('hidden');
+  document.getElementById('quiz-screen').classList.add('active');
+  renderQuestion();
+}
+ 
+function renderQuestion() {
+  const q = questions[current];
+  const container = document.getElementById('question-container');
+  const pct = ((current) / questions.length) * 100;
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('q-counter').textContent = (current + 1) + ' / ' + questions.length;
+  document.getElementById('btn-back').style.display = current > 0 ? 'block' : 'none';
+ 
+  let tagHtml = q.tag ? `<span class="q-tag">${q.tag}</span>` : '';
+ 
+  let bodyHtml = '';
+  if (q.isOpen) {
+    const saved = answers[current];
+    bodyHtml = `<textarea class="open-textarea" id="open-answer" placeholder="${q.placeholder}" onInput="handleOpen(this.value)">${saved || ''}</textarea>`;
+    const btnNext = document.getElementById('btn-next');
+    btnNext.disabled = !saved || saved.trim().length < 3;
+  } else {
+    const savedIdx = answers[current];
+    bodyHtml = `<div class="options">` + q.options.map((opt, i) =>
+      `<div class="option ${savedIdx === i ? 'selected' : ''}" onclick="selectOption(${i})">
+        <div class="opt-icon"></div>
+        <span class="opt-emoji">${opt.emoji}</span>
+        <span class="opt-text">${opt.text}</span>
+      </div>`
+    ).join('') + `</div>`;
+    document.getElementById('btn-next').disabled = savedIdx === null || savedIdx === undefined ? true : false;
+  }
+ 
+  container.innerHTML = `
+    <div class="question-card">
+      <div class="q-number">ПРАШАЊЕ ${current + 1} ${tagHtml}</div>
+      <div class="q-text">${q.text}</div>
+      ${bodyHtml}
+    </div>
+  `;
+ 
+  // rebind if needed
+  if (!q.isOpen) {
+    document.getElementById('btn-next').disabled = (answers[current] === null || answers[current] === undefined);
+  }
+ 
+  const btnNext = document.getElementById('btn-next');
+  btnNext.textContent = current === questions.length - 1 ? 'Погледни ги резултатите 🎯' : 'Следно →';
+}
+ 
+function selectOption(idx) {
+  answers[current] = idx;
+  document.getElementById('btn-next').disabled = false;
+  renderQuestion();
+}
+ 
+function handleOpen(val) {
+  answers[current] = val;
+  document.getElementById('btn-next').disabled = !val || val.trim().length < 3;
+}
+ 
+function nextQuestion() {
+  if (current < questions.length - 1) {
+    current++;
+    renderQuestion();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else {
+    showResults();
+  }
+}
+ 
+function prevQuestion() {
+  if (current > 0) {
+    current--;
+    renderQuestion();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+ 
+function showResults() {
+  // Calculate score from MC questions (0-8)
+  let score = 0;
+  for (let i = 0; i < 9; i++) {
+    if (answers[i] !== null && answers[i] !== undefined && questions[i].options) {
+      score += questions[i].options[answers[i]].score;
+    }
+  }
+  totalScore = score;
+  const maxScore = 27;
+  const pct = Math.round((score / maxScore) * 100);
+ 
+  document.getElementById('quiz-screen').style.display = 'none';
+  const rs = document.getElementById('result-screen');
+  rs.classList.add('active');
+ 
+  // Animate score ring
+  setTimeout(() => {
+    const circ = 2 * Math.PI * 50;
+    const offset = circ - (pct / 100) * circ;
+    document.getElementById('score-arc').style.strokeDashoffset = offset;
+    document.getElementById('score-arc').style.transition = 'stroke-dashoffset 1.2s cubic-bezier(0.4,0,0.2,1)';
+  }, 200);
+ 
+  // Animate counter
+  let counter = 0;
+  const target = score;
+  const interval = setInterval(() => {
+    counter++;
+    document.getElementById('score-display').textContent = counter;
+    if (counter >= target) clearInterval(interval);
+  }, 40);
+ 
+  // Result message
+  let title, msg, highlights;
+  if (pct < 35) {
+    title = "ПОТРЕБНА Е ПРОМЕНА";
+    msg = "Ако си искрен со себе – твоите резултати не се случајни. Добрата вест: секој систем може да се ресетира. Твоите навики се ланец – смени еден карик, и сè се менува.";
+    highlights = [
+      { icon: "⚡", title: "Енергија", text: "Паѓа во текот на денот" },
+      { icon: "🎯", title: "Дисциплина", text: "Треба структура и систем" },
+      { icon: "💰", title: "Потенцијал", text: "Голем – ако се делува сега" },
+      { icon: "🔥", title: "Приоритет", text: "Веднаш почнување" }
+    ];
+  } else if (pct < 65) {
+    title = "НА ПОЛОВИНА ПАТ";
+    msg = "Имаш потенцијал и свесност, ама ти недостасува конзистентност. Разликата помеѓу желба и резултат е – систем. Тука влегувам јас.";
+    highlights = [
+      { icon: "✊", title: "Мотивација", text: "Постои, треба насока" },
+      { icon: "📋", title: "Систем", text: "Недостасува структура" },
+      { icon: "📈", title: "Раст", text: "Голем простор за подобрување" },
+      { icon: "💡", title: "Свесност", text: "Знаеш каде си" }
+    ];
+  } else {
+    title = "СИЛНА ОСНОВА";
+    msg = "Имаш добра база! Сега е момент да го скалираш тоа – да го претвориш во поголема дисциплина, подобри резултати и нов извор на приход.";
+    highlights = [
+      { icon: "💪", title: "Дисциплина", text: "Над просекот" },
+      { icon: "🚀", title: "Следен чекор", text: "Скалирање и систем" },
+      { icon: "💰", title: "Приход", text: "Готов за следно ниво" },
+      { icon: "🏆", title: "Mindset", text: "Силен и фокусиран" }
+    ];
+  }
+ 
+  document.getElementById('result-title').textContent = title;
+  document.getElementById('result-message').textContent = msg;
+ 
+  const hContainer = document.getElementById('result-highlights');
+  hContainer.innerHTML = highlights.map(h => `
+    <div class="highlight-item">
+      <div class="hi-icon">${h.icon}</div>
+      <div class="hi-text"><strong>${h.title}</strong>${h.text}</div>
+    </div>
+  `).join('');
+ 
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+ 
+// ============================================================
+// GOOGLE SHEETS SUBMIT
+// Replace SCRIPT_URL with your deployed Apps Script Web App URL
+// ============================================================
+const SCRIPT_URL = 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE';
+ 
+async function submitLead() {
+  const name = document.getElementById('contact-name').value.trim();
+  const contact = document.getElementById('contact-info').value.trim();
+ 
+  if (!name && !contact) {
+    alert('Внеси барем едно поле за контакт (email, телефон или IG).');
+    return;
+  }
+ 
+  document.querySelector('.btn-cta').style.display = 'none';
+  document.getElementById('sending-state').style.display = 'block';
+ 
+  const payload = {
+    timestamp: new Date().toLocaleString('mk-MK'),
+    name,
+    contact,
+    score: totalScore,
+    q1: answers[0] !== null && questions[0].options ? questions[0].options[answers[0]].text : '',
+    q2: answers[1] !== null && questions[1].options ? questions[1].options[answers[1]].text : '',
+    q3: answers[2] !== null && questions[2].options ? questions[2].options[answers[2]].text : '',
+    q4: answers[3] !== null && questions[3].options ? questions[3].options[answers[3]].text : '',
+    q5: answers[4] !== null && questions[4].options ? questions[4].options[answers[4]].text : '',
+    q6: answers[5] !== null && questions[5].options ? questions[5].options[answers[5]].text : '',
+    q7: answers[6] !== null && questions[6].options ? questions[6].options[answers[6]].text : '',
+    q8: answers[7] !== null && questions[7].options ? questions[7].options[answers[7]].text : '',
+    q9: answers[8] !== null && questions[8].options ? questions[8].options[answers[8]].text : '',
+    q10_open: answers[9] || ''
+  };
+ 
+  try {
+    await fetch(SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    document.getElementById('sending-state').style.display = 'none';
+    document.getElementById('success-msg').style.display = 'block';
+  } catch (err) {
+    document.getElementById('sending-state').style.display = 'none';
+    document.querySelector('.btn-cta').style.display = 'inline-block';
+    alert('Грешка при испраќање. Пробај повторно.');
+  }
+}
+</script>
+</body>
+</html>
